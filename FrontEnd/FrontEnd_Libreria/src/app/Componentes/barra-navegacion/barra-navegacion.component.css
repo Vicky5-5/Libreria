@@ -36,6 +36,44 @@ mat-toolbar{
   color: #965334;
   transform: scale(1.05);
 }
+#login-icon {
+  color: var(--icon-color);
+}
+/* =========================================
+   5. BOTÓN DE CAMBIO DE TEMA
+   
+   */
+.theme-toggle {
+  cursor: pointer;
+  padding: 10px 16px;
+
+  border: 1px solid var(--border-color);
+  border-radius: 20px;
+
+  background-color: white;
+  color: var(--text-color);
+
+  font-weight: bold;
+
+  transition:
+    background-color 0.4s ease,
+    color 0.4s ease,
+    border-color 0.4s ease,
+    box-shadow 0.4s ease,
+    transform 0.3s ease;
+
+    margin-right: 10px;
+}
+
+.theme-toggle:hover {
+  transform: scale(1.05);
+  box-shadow: 0 3px 10px var(--shadow-color);
+}
+
+.theme-toggle:active {
+  transform: scale(0.96);
+}
+
 
 @media (max-width: 768px) {
   .brand-text {
@@ -46,4 +84,3 @@ mat-toolbar{
     margin-left: auto; 
   }
 }
-

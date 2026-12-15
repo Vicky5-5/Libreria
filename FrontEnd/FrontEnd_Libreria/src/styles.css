@@ -1,13 +1,366 @@
-/* You can add global styles to this file, and also import other style files */
 
-html, body {
+/* =========================================
+   1. VARIABLES - MODO CLARO
+========================================= */
+
+:root {
+  color-scheme: light;
+
+  /* Fondo */
+  --bg-gradient: linear-gradient(135deg, #965334, #f6d365);
+  --bg-color: #ffffff;
+
+  /* Textos */
+  --text-color: #222222;
+  --text-secondary: #555555;
+
+  /* Tarjetas */
+  --card-color: #ffffff;
+  --card-text: #222222;
+  --card-subtitle: #555555;
+
+  /* Navegación */
+  --navbar-color: #ffffff;
+  --footer-color: #f5f5f5;
+
+  /* Formularios */
+  --border-color: #dddddd;
+  --input-color: #ffffff;
+
+  /* Botones */
+  --button-color: #965334;
+  --button-text: #ffffff;
+
+  /* Sombras */
+  --shadow-color: rgba(0, 0, 0, 0.15);
+
+    --icon-color: #212121;
+
+}
+
+/* =========================================
+   2. VARIABLES - MODO OSCURO
+========================================= */
+
+html.dark-theme,
+body.dark-theme {
+
+  color-scheme: dark;
+
+  /* Fondo */
+  --bg-gradient: linear-gradient(135deg, #121212, #302019);
+  --bg-color: #171717;
+
+  /* Textos */
+  --text-color: #1a1a1a;
+  --text-secondary: #bbbbbb;
+
+  /* Tarjetas */
+  --card-color: #e6e6e6;
+  --card-text: #1a1a1a;
+  --card-subtitle: #bbbbbb;
+
+  /* Navegación */
+  --navbar-color: #202020;
+  --footer-color: #202020;
+
+  /* Formularios */
+  --border-color: #444444;
+  --input-color: #303030;
+
+  /* Botones */
+  --button-color: #b87950;
+  --button-text: #ffffff;
+
+  /* Sombras */
+  --shadow-color: rgba(0, 0, 0, 0.4);
+
+  --icon-color: white;
+
+}
+
+/* =========================================
+   3. TRANSICIONES GLOBALES
+========================================= */
+
+html,
+body,
+app-root,
+.app-container,
+.contenido-principal {
+  transition:
+    background 0.5s ease,
+    background-color 0.5s ease,
+    color 0.4s ease;
+}
+
+/* =========================================
+   4. FONDO GLOBAL
+========================================= */
+
+html,
+body {
   margin: 0;
+  min-height: 100%;
+
+  background: var(--bg-gradient) fixed !important;
+
+  color: var(--text-color);
+
+  font-family: Roboto, "Helvetica Neue", sans-serif;
+}
+
+body {
+  min-height: 100vh;
+}
+
+app-root {
   display: flex;
   flex-direction: column;
-  background: linear-gradient(135deg, #965334, #f6d365);
-
+  min-height: 100vh;
+  background: transparent !important;
 }
+
+.app-container {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: transparent;
+}
+
 .contenido-principal {
   flex: 1;
+  background: transparent !important;
+  color: var(--text-color);
 }
-body { margin: 0; font-family: Roboto, "Helvetica Neue", sans-serif; }
+
+/* =========================================
+   5. CONTENEDORES
+========================================= */
+
+.card-container {
+  background: transparent !important;
+  color: var(--text-color);
+
+  transition:
+    background 0.4s ease,
+    color 0.4s ease;
+}
+
+.card,
+.tarjeta {
+  background-color: var(--card-color);
+  color: var(--card-text);
+
+  border: 1px solid var(--border-color);
+
+  box-shadow: 0 3px 10px var(--shadow-color);
+
+  transition:
+    background-color 0.4s ease,
+    color 0.4s ease,
+    border-color 0.4s ease,
+    box-shadow 0.4s ease;
+}
+
+/* =========================================
+   6. TEXTOS
+========================================= */
+
+h1, h2, h3, h4, h5, h6, p, span, label {
+  color: inherit;
+}
+
+.texto-secundario {
+  color: var(--text-secondary);
+}
+
+/* =========================================
+   7. ANGULAR MATERIAL - MAT CARD
+========================================= */
+
+mat-card,
+.mat-mdc-card {
+  background-color: var(--card-color) !important;
+  color: var(--card-text) !important;
+
+  border: 1px solid var(--border-color) !important;
+
+  box-shadow: 0 3px 10px var(--shadow-color);
+
+  transition:
+    background-color 0.4s ease,
+    color 0.4s ease,
+    border-color 0.4s ease,
+    box-shadow 0.4s ease;
+}
+
+/* Títulos */
+
+mat-card-title,
+.mat-mdc-card-title {
+  color: var(--card-text) !important;
+}
+
+/* Subtítulos */
+
+mat-card-subtitle,
+.mat-mdc-card-subtitle {
+  color: var(--card-subtitle) !important;
+}
+
+/* Contenido */
+
+mat-card-content,
+.mat-mdc-card-content {
+  color: var(--card-text) !important;
+}
+
+/* Acciones */
+
+mat-card-actions,
+.mat-mdc-card-actions {
+  color: var(--card-text) !important;
+}
+
+/* Iconos */
+
+mat-card mat-icon,
+.mat-mdc-card mat-icon {
+  color: var(--card-text);
+}
+
+/* =========================================
+   8. ANGULAR MATERIAL - TABLAS
+========================================= */
+
+.mat-mdc-table {
+  background-color: var(--card-color) !important;
+  color: var(--card-text) !important;
+}
+
+.mat-mdc-header-cell,
+.mat-mdc-cell {
+  color: var(--card-text) !important;
+  border-color: var(--border-color) !important;
+}
+
+.mat-mdc-header-row,
+.mat-mdc-row {
+  background-color: var(--card-color) !important;
+}
+
+.mat-mdc-row {
+  transition: background-color 0.3s ease;
+}
+
+/* =========================================
+   9. ANGULAR MATERIAL - PAGINADOR
+========================================= */
+
+.mat-mdc-paginator {
+  background-color: var(--card-color) !important;
+  color: var(--card-text) !important;
+}
+
+/* =========================================
+   10. FORMULARIOS
+========================================= */
+
+input,
+textarea,
+select {
+  background-color: var(--input-color);
+  color: var(--text-color);
+  border-color: var(--border-color);
+
+  transition:
+    background-color 0.4s ease,
+    color 0.4s ease;
+}
+
+input::placeholder,
+textarea::placeholder {
+  color: var(--text-secondary);
+}
+
+.mat-mdc-form-field {
+  color: var(--text-color);
+}
+
+.mat-mdc-input-element {
+  color: var(--text-color) !important;
+}
+
+.mat-mdc-floating-label {
+  color: var(--text-secondary) !important;
+}
+
+/* =========================================
+   11. ANGULAR MATERIAL - MENÚS
+========================================= */
+
+.mat-mdc-menu-panel {
+  background-color: var(--card-color) !important;
+  color: var(--card-text) !important;
+}
+
+.mat-mdc-menu-item {
+  color: var(--card-text) !important;
+}
+
+/* =========================================
+   12. ANGULAR MATERIAL - DIÁLOGOS
+========================================= */
+
+.mat-mdc-dialog-surface {
+  background-color: var(--card-color) !important;
+  color: var(--card-text) !important;
+
+  transition:
+    background-color 0.4s ease,
+    color 0.4s ease;
+}
+
+/* =========================================
+   13. ANGULAR MATERIAL - SELECT
+========================================= */
+
+.mat-mdc-select-value,
+.mat-mdc-select-arrow {
+  color: var(--text-color) !important;
+}
+
+.mat-mdc-select-panel {
+  background-color: var(--card-color) !important;
+}
+
+.mat-mdc-option {
+  color: var(--card-text) !important;
+}
+
+/* =========================================
+   14. ANGULAR MATERIAL - BOTONES
+========================================= */
+
+.mat-mdc-button,
+.mat-mdc-outlined-button,
+.mat-mdc-icon-button {
+  transition:
+    background-color 0.4s ease,
+    color 0.4s ease;
+}
+
+
+/* =========================================
+   16. FOOTER
+========================================= */
+
+footer {
+  background-color: var(--footer-color);
+  color: var(--text-color);
+
+  transition:
+    background-color 0.4s ease,
+    color 0.4s ease;
+}

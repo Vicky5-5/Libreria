@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, Inject } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
 import { BarraNavegacionComponent } from './Componentes/barra-navegacion/barra-navegacion.component';
 import { FooterComponent } from './Componentes/footer/footer.component';
@@ -24,19 +24,23 @@ import { CommonModule } from '@angular/common';
 export class AppComponent implements OnInit {
 
   estaLogueado = false;
+  isDarkMode = false;
 
   constructor(
     private accesoService: AccesoService,
     private signalRService: SignalrService,
-    private estadoService: EstadoService
+    private estadoService: EstadoService,
   ) {}
 
   ngOnInit(): void {
-    this.estaLogueado = this.accesoService.isLoggedIn();
 
-    if (this.estaLogueado) {
-      this.signalRService.startConnection();
-      this.estadoService.iniciarSeguimiento();
+      // Comprobar sesión
+      this.estaLogueado = this.accesoService.isLoggedIn();
+
+      if (this.estaLogueado) {
+        this.signalRService.startConnection();
+        this.estadoService.iniciarSeguimiento();
+      }
     }
   }
-}
+

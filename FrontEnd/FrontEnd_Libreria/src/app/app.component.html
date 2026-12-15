@@ -1,7 +1,14 @@
-<app-barra-navegacion></app-barra-navegacion>
-<div class="contenido-principal">
-<router-outlet></router-outlet>
 
-<app-chat-widget *ngIf="estaLogueado"></app-chat-widget>
+<div class="app-container">
+
+  <app-barra-navegacion></app-barra-navegacion>
+
+  <main class="contenido-principal">
+    <router-outlet></router-outlet>
+
+    <app-chat-widget *ngIf="estaLogueado"></app-chat-widget>
+  </main>
+
+  <app-footer></app-footer>
+
 </div>
-<app-footer></app-footer>

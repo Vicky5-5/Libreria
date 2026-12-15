@@ -1,28 +1,60 @@
-<mat-toolbar color="primary">
+
+<mat-toolbar class="main-toolbar">
+
   <a routerLink="/" class="nav-brand">
     <img src="/assets/icono-libro.png" alt="Logo Librería">
     <span class="brand-text">Librería Alejandría</span>
   </a>
 
-
   <span class="example-spacer"></span>
 
-  <!-- 🟢 USUARIO -->
-   <div id="login-container">
-  <button id="user-button" mat-button *ngIf="usuario$ | async as user" [matMenuTriggerFor]="userMenu">
-    <mat-icon>person</mat-icon>
-{{ user.Admin ? '(Admin)' : '' }} {{ user.nombre }}
+  <!-- BOTÓN MODO OSCURO -->
+  <button
+    mat-button
+    class="theme-toggle"
+    (click)="toggleDarkMode()">
+
+    <mat-icon>
+      {{ isDarkMode ? 'light_mode' : 'dark_mode' }}
+    </mat-icon>
+
+    {{ isDarkMode ? 'Modo claro' : 'Modo oscuro' }}
+
   </button>
 
-  <mat-menu #userMenu="matMenu">
-    <button mat-menu-item routerLink="/login">
-      <mat-icon>account_circle</mat-icon> Login
+  <!-- USUARIO -->
+  <div id="login-container">
+
+    <button
+      id="user-button"
+      mat-button
+      *ngIf="usuario$ | async as user"
+      [matMenuTriggerFor]="userMenu">
+
+      <mat-icon>person</mat-icon>
+      {{ user.Admin ? '(Admin)' : '' }} {{ user.nombre }}
+
     </button>
-     <button mat-menu-item 
-        (click)="logout()" 
+
+    <mat-menu #userMenu="matMenu">
+
+      <button mat-menu-item routerLink="/login">
+        <mat-icon id="login-icon">account_circle</mat-icon>
+        Login
+      </button>
+
+      <button
+        mat-menu-item
+        (click)="logout()"
         *ngIf="(usuario$ | async)?.nombre">
-  <mat-icon>logout</mat-icon> Logout
-</button>
-  </mat-menu>
+
+        <mat-icon>logout</mat-icon>
+        Logout
+
+      </button>
+
+    </mat-menu>
+
   </div>
+
 </mat-toolbar>
