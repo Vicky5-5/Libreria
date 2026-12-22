@@ -39,13 +39,14 @@ button {
 }
 
 .registro-link a {
-  color: #3f51b5;
+  color: var(--link-color);
+  font-weight: bold;
   text-decoration: underline;
   cursor: pointer;
 }
 
 .registro-link a:hover {
-  color: #303f9f;
+  color: var(--link-hover);
 }
 
 p{
@@ -53,6 +54,28 @@ p{
 }
 #ojo {
   margin-top: 0;
+}
+
+button[mat-raised-button][color="primary"] {
+  --mdc-protected-button-container-color: var(--cta-bg);
+  --mdc-protected-button-label-text-color: var(--cta-text);
+  background-color: var(--cta-bg) !important;
+  color: var(--cta-text) !important;
+  font-weight: bold;
+}
+
+button[mat-raised-button][color="primary"]:hover:not([disabled]) {
+  background-color: var(--cta-hover-bg) !important;
+  color: var(--cta-hover-text) !important;
+}
+
+/* Estado deshabilitado: visible pero claramente apagado */
+button[mat-raised-button][disabled] {
+  background-color: var(--cta-bg) !important;
+  color: var(--cta-text) !important;
+  opacity: 0.45;
+  cursor: not-allowed;
+  border: 1px dashed var(--cta-text);
 }
 
 @media only screen and (min-width: 768px) and (max-width: 1024px) {

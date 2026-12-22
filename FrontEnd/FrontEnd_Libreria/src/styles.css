@@ -29,35 +29,96 @@
 
   /* Botones */
   --button-color: #965334;
-  --button-text: #ffffff;
+  --button-text: #e2e2e2;
 
   /* Sombras */
   --shadow-color: rgba(0, 0, 0, 0.15);
 
-    --icon-color: #212121;
+  --icon-color: #212121;
 
+  /*Botón de cambio de tema*/
+
+  --toggle-bg: #f6d365;
+  --toggle-text: #3a1f10;
+  --toggle-border: #f6d365;
+
+  --toggle-hover-bg: #ffffff;
+  --toggle-hover-text: #965334;
+  --toggle-hover-border: #ffffff;
+
+  --cta-bg: #965334;       
+  --cta-text: #ffffff;
+  --cta-hover-bg: #f6d365;    
+  --cta-hover-text: #3a1f10; 
+
+  --input-bg: #f3ece6;       
+  --input-border: #c9b8aa;
+  --input-focus: #965334;    
+
+  --link-color: #1a56c4;      
+  --link-hover: #0d3b94;
 }
 
+/* Fondo del campo (variante filled) */
+.mat-mdc-text-field-wrapper.mdc-text-field--filled {
+  background-color: var(--input-bg) !important;
+  border-radius: 8px 8px 0 0;
+}
+
+/* Línea inferior visible en filled */
+.mat-mdc-form-field .mdc-line-ripple::before {
+  border-bottom-color: var(--input-border) !important;
+}
+.mat-mdc-form-field .mdc-line-ripple::after {
+  border-bottom-color: var(--input-focus) !important;
+}
+
+/* Si usas appearance="outline" */
+.mdc-text-field--outlined .mdc-notched-outline__leading,
+.mdc-text-field--outlined .mdc-notched-outline__notch,
+.mdc-text-field--outlined .mdc-notched-outline__trailing {
+  border-color: var(--input-border) !important;
+  border-width: 2px;
+}
+.mdc-text-field--outlined.mdc-text-field--focused .mdc-notched-outline__leading,
+.mdc-text-field--outlined.mdc-text-field--focused .mdc-notched-outline__notch,
+.mdc-text-field--outlined.mdc-text-field--focused .mdc-notched-outline__trailing {
+  border-color: var(--input-focus) !important;
+}
+.mdc-text-field--outlined {
+  background-color: var(--input-bg);
+  border-radius: 8px;
+}
+
+/* Texto */
+.mat-mdc-input-element {
+  color: var(--text-color) !important;
+  caret-color: var(--text-color);
+}
+
+input:-webkit-autofill {
+  -webkit-text-fill-color: var(--text-color) !important;
+  -webkit-box-shadow: 0 0 0 1000px var(--input-bg) inset !important;
+}
 /* =========================================
    2. VARIABLES - MODO OSCURO
 ========================================= */
 
 html.dark-theme,
 body.dark-theme {
-
   color-scheme: dark;
 
   /* Fondo */
   --bg-gradient: linear-gradient(135deg, #121212, #302019);
   --bg-color: #171717;
 
-  /* Textos */
-  --text-color: #1a1a1a;
+  /* Textos (sobre fondo oscuro) */
+  --text-color: #f2f2f2;
   --text-secondary: #bbbbbb;
 
-  /* Tarjetas */
-  --card-color: #e6e6e6;
-  --card-text: #1a1a1a;
+  /* Tarjetas oscuras */
+  --card-color: #262626;
+  --card-text: #f2f2f2;
   --card-subtitle: #bbbbbb;
 
   /* Navegación */
@@ -77,6 +138,27 @@ body.dark-theme {
 
   --icon-color: white;
 
+  --cta-bg: #f6d365;          
+  --cta-text: #3a1f10;
+  --cta-hover-bg: #ffffff;  
+  --cta-hover-text: #965334;
+
+  /*Boton cambio de tema*/
+
+  --toggle-bg: #3a2a20;
+  --toggle-text: #f6d365;
+  --toggle-border: #f6d365;
+
+  --toggle-hover-bg: #f6d365;
+  --toggle-hover-text: #3a1f10;
+  --toggle-hover-border: #f6d365;
+
+  --input-bg: #333333;
+  --input-border: #555555;
+  --input-focus: #f6d365;   
+
+  --link-color: #f6d365;        
+  --link-hover: #ffffff;
 }
 
 /* =========================================

@@ -82,14 +82,11 @@ export class BarraNavegacionComponent {
   );
 }
 
-
-
-
-  logout(): void {
-    this.signalrService.stopConnection();
-    this.accesoService.logout();
-    this.estadoService.setLogueado(false);
-    this.router.navigate(['/login']);
-  }
+async logout(): Promise<void> {
+  await this.signalrService.stopConnection();
+  this.accesoService.logout();
+  this.estadoService.setLogueado(false);
+  this.router.navigate(['/login']);
+}
   
 }

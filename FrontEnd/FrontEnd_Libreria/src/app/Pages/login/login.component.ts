@@ -46,7 +46,8 @@ export class LoginComponent {
     email: ['', [Validators.required, Validators.email]],
     password: ['', [Validators.required, Validators.minLength(6)]]
   });
-ngOnInit(): void {
+async ngOnInit(): Promise<void> {
+  await this.signalrService.stopConnection();
   this.accesoService.logout();
 }
   iniciarSesion() {

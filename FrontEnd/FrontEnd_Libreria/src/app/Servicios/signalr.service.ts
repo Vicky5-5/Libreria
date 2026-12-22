@@ -17,7 +17,7 @@ export interface MensajeChat {
 @Injectable({ providedIn: 'root' })
 export class SignalrService {
 
-  private hubConnection!: signalR.HubConnection;
+  private hubConnection?: signalR.HubConnection;
   private startPromise: Promise<void> | null = null;
 
   // ── Chat Privado ──
@@ -43,47 +43,53 @@ export class SignalrService {
 
   // ── Conexión ──
   private buildConnection(): void {
-    this.hubConnection = new signalR.HubConnectionBuilder()
+    const conn = new signalR.HubConnectionBuilder()
       .withUrl('https://localhost:7105/chat', {
         accessTokenFactory: () => localStorage.getItem('token') ?? ''
       })
       .withAutomaticReconnect()
       .build();
 
+    this.hubConnection = conn;
+
     // Chat Privado
-    this.hubConnection.on('RecibirMensaje', (data: MensajeChat) => {
+    conn.on('RecibirMensaje', (data: MensajeChat) => {
       this.mensajeSubject.next(data);
     });
+
     // Agregado a un grupo
-    this.hubConnection.on('AgregadoAGrupo', (grupo: Grupo) => {
+    conn.on('AgregadoAGrupo', (grupo: Grupo) => {
       this.agregadoAGrupoSubject.next(grupo);
     });
-    this.hubConnection.on('UsuarioConectado', (userId: string) => {
+
+    conn.on('UsuarioConectado', (userId: string) => {
       const actual = new Set(this.conectadosSubject.value);
       actual.add(userId);
       this.conectadosSubject.next(actual);
     });
 
-    this.hubConnection.on('UsuarioDesconectado', (userId: string) => {
+    conn.on('UsuarioDesconectado', (userId: string) => {
       const actual = new Set(this.conectadosSubject.value);
       actual.delete(userId);
       this.conectadosSubject.next(actual);
     });
 
     // Grupal
-    this.hubConnection.on('RecibirMensajeGrupo', (data: ChatGrupal) => {
+    conn.on('RecibirMensajeGrupo', (data: ChatGrupal) => {
       this.mensajeGrupoSubject.next(data);
     });
 
-
-
     // Tras una reconexión cambia el ConnectionId: hay que volver a unirse al grupo
-    this.hubConnection.onreconnected(async () => {
-      const conectados = await this.hubConnection.invoke<string[]>('ObtenerConectados');
-      this.conectadosSubject.next(new Set(conectados));
+    conn.onreconnected(async () => {
+      try {
+        const conectados = await conn.invoke<string[]>('ObtenerConectados');
+        this.conectadosSubject.next(new Set(conectados));
 
-      if (this.grupoActualId) {
-        await this.hubConnection.invoke('UnirseGrupo', { grupoId: this.grupoActualId });
+        if (this.grupoActualId) {
+          await conn.invoke('UnirseGrupo', { grupoId: this.grupoActualId });
+        }
+      } catch (err) {
+        console.error('❌ Error tras reconexión:', err);
       }
     });
   }
@@ -97,17 +103,43 @@ export class SignalrService {
     if (state && state !== S.Disconnected) return Promise.resolve();  // Connecting / Reconnecting
 
     this.buildConnection();
+    const conn = this.hubConnection!;
 
-    this.startPromise = this.hubConnection.start()
+    this.startPromise = conn.start()
       .then(async () => {
         console.log('✅ SignalR conectado');
-        const conectados = await this.hubConnection.invoke<string[]>('ObtenerConectados');
+        const conectados = await conn.invoke<string[]>('ObtenerConectados');
         this.conectadosSubject.next(new Set(conectados));
       })
       .catch(err => console.error('❌ Error SignalR:', err))
       .finally(() => { this.startPromise = null; });
 
     return this.startPromise;
+  }
+
+  // Cierra la conexión y limpia todo el estado de la sesión
+  async stopConnection(): Promise<void> {
+    // espera a que termine un start() en curso
+    if (this.startPromise) {
+      try { await this.startPromise; } catch { /* ignorar */ }
+    }
+
+    const conn = this.hubConnection;
+    this.hubConnection = undefined;
+
+    if (conn) {
+      conn.off('RecibirMensaje');
+      conn.off('AgregadoAGrupo');
+      conn.off('UsuarioConectado');
+      conn.off('UsuarioDesconectado');
+      conn.off('RecibirMensajeGrupo');
+      try { await conn.stop(); } catch { /* ya estaba cerrada */ }
+    }
+
+    // limpia el estado de la sesión anterior
+    this.conectadosSubject.next(new Set());
+    this.grupoActualId = null;
+    this.startPromise = null;
   }
 
   // Espera a que la conexión esté lista; si está caída, la reabre
@@ -129,12 +161,13 @@ export class SignalrService {
   // Observable frío: no hace nada hasta el .subscribe()
   private invoke$<T>(metodo: string, ...args: any[]): Observable<T> {
     return defer(() =>
-      from(this.ensureConnected().then(() => this.hubConnection.invoke<T>(metodo, ...args)))
+      from(this.ensureConnected().then(() => this.hubConnection!.invoke<T>(metodo, ...args)))
     );
   }
 
-  // ── Chat Privado: sin cambios ──
+  // ── Chat Privado ──
   obtenerHistorial(otroUsuarioId: string): Promise<any[]> {
+    if (!this.hubConnection) return Promise.resolve([]);
     return this.hubConnection.invoke<any[]>('ObtenerHistorial', otroUsuarioId);
   }
 
@@ -157,6 +190,7 @@ export class SignalrService {
     this.grupoActualId = grupoId;
     return this.invoke$<void>('UnirseGrupo', { grupoId });
   }
+
   obtenerMiembrosGrupo(grupoId: string): Observable<MiembroGrupo[]> {
     return this.invoke$<MiembroGrupo[]>('ObtenerMiembrosGrupo', grupoId);
   }
@@ -164,12 +198,15 @@ export class SignalrService {
   agregarMiembrosGrupo(grupoId: string, usuarioIds: string[]): Observable<string[]> {
     return this.invoke$<string[]>('AgregarMiembrosGrupo', grupoId, usuarioIds);
   }
+
   quitarMiembroGrupo(grupoId: string, usuarioId: string): Observable<void> {
     return this.invoke$<void>('QuitarMiembroGrupo', grupoId, usuarioId);
   }
+
   cambiarAdminGrupo(grupoId: string, usuarioId: string, esAdmin: boolean): Observable<void> {
     return this.invoke$<void>('CambiarAdminGrupo', grupoId, usuarioId, esAdmin);
   }
+
   salirGrupo(grupoId: string): Observable<void> {
     if (this.grupoActualId === grupoId) this.grupoActualId = null;
     return this.invoke$<void>('SalirGrupo', grupoId);
@@ -181,11 +218,5 @@ export class SignalrService {
 
   enviarMensajeGrupo(grupoId: string, mensaje: string): Observable<void> {
     return this.invoke$<void>('EnviarMensajeGrupo', grupoId, mensaje);
-  }
-
-  stopConnection(): void {
-    this.hubConnection?.stop()
-      .then(() => console.log('🔌 SignalR desconectado'))
-      .catch(err => console.error(err));
   }
 }

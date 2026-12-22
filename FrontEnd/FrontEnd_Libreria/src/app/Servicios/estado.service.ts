@@ -2,7 +2,7 @@ import { Injectable, inject} from '@angular/core';
 import { Router } from '@angular/router';
 import { AccesoService } from './acceso.service';
 import { SignalrService } from './signalr.service';
-import { BehaviorSubject } from 'rxjs';
+import { BehaviorSubject, Subscription, interval } from 'rxjs';
 
 @Injectable({
   providedIn: 'root'
@@ -16,14 +16,18 @@ logueado$ = this.logueado.asObservable();
 private router= inject(Router);
 private accesoService= inject(AccesoService);
 private signalRService= inject(SignalrService);
-iniciarSeguimiento(): void {
-    this.resetTimer();
+// estado.service.ts
+private seguimiento?: Subscription;
 
-    window.addEventListener('click', () => this.resetTimer());
-    window.addEventListener('mousemove', () => this.resetTimer());
-    window.addEventListener('keypress', () => this.resetTimer());
-    window.addEventListener('scroll', () => this.resetTimer());
-  }
+iniciarSeguimiento() {
+  this.detenerSeguimiento();                 // evita duplicados
+  this.seguimiento = interval(30000).subscribe(() => { /* ... */ });
+}
+
+detenerSeguimiento() {
+  this.seguimiento?.unsubscribe();
+  this.seguimiento = undefined;
+}
 
   private resetTimer(): void {
     clearTimeout(this.timeout);
@@ -39,4 +43,5 @@ iniciarSeguimiento(): void {
   setLogueado(valor: boolean) {
   this.logueado.next(valor);
 }
+
 }
